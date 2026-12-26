@@ -22,6 +22,7 @@ I set these headers up by hand when I ran the website for the Kenya High Commiss
 - **Pasted text, not a URL box.** Browsers block pages from reading another site's headers. Fetching them from a server would need protection against requests to private networks. Pasting `curl` output avoids both, and lets you check sites that are not public.
 - **No backend.** The site is a static Next.js export on GitHub Pages.
 - **Checks are plain functions.** Everything in [`lib/check.ts`](lib/check.ts) takes text and returns findings, so the tests need no browser.
+- **Its own policy.** GitHub Pages cannot send security headers, so [`scripts/csp.mjs`](scripts/csp.mjs) writes a hash-based Content Security Policy into each built page.
 
 ## Limits
 
