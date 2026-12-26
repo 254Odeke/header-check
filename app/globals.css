@@ -1,0 +1,166 @@
+:root {
+  color-scheme: light;
+  --ink: #0b2a3f;
+  --soft: #46606f;
+  --line: #cfdde5;
+  --sky: #87ceeb;
+  --sky-ink: #0a5f86;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(var(--sky), #e6f5fc 320px, #fff 560px) no-repeat #fff;
+  color: var(--ink);
+  font: 17px/1.55 var(--sans), sans-serif;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 24px 48px;
+}
+
+h1 {
+  font-size: clamp(44px, 8vw, 72px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+header p {
+  max-width: 58ch;
+  margin-top: 20px;
+}
+
+.checker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 48px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+code,
+textarea {
+  font-family: var(--mono), monospace;
+  font-size: 14px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--soft);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.hint {
+  margin: 12px 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e6f5fc;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky-ink);
+  outline-offset: 2px;
+}
+
+ul {
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+li p,
+li code {
+  grid-column: 1 / -1;
+}
+
+li p {
+  color: var(--soft);
+}
+
+li code {
+  margin-top: 4px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #e6f5fc;
+  overflow-wrap: anywhere;
+}
+
+.pass {
+  color: #17663f;
+}
+
+.warn {
+  color: #805000;
+}
+
+.fail {
+  color: #a92a1c;
+}
+
+a {
+  color: var(--sky-ink);
+}
+
+footer {
+  margin-top: 64px;
+}
+
+@media (max-width: 760px) {
+  main {
+    padding: 40px 16px 32px;
+  }
+
+  .checker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
